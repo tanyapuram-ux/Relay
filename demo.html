@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a live Relay platform simulation for regional retail.">
+  <title>Live Demo - Relay</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body class="demo-body">
+  <div class="demo-shell">
+    <aside class="demo-rail" aria-label="Relay demo navigation">
+      <a class="demo-logo" href="index.html" aria-label="Relay home">
+        <svg viewBox="0 0 46 24" aria-hidden="true">
+          <path d="M4 4l10 8-10 8" fill="none" stroke="var(--body)" stroke-width="4"/>
+          <path d="M20 4l10 8-10 8" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+        </svg>
+        <span>RELAY</span>
+      </a>
+      <nav class="demo-nav" aria-label="Demo flows">
+        <button class="demo-nav-button is-active" type="button" data-flow="inbox" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 13h5l2 3h2l2-3h5"/></svg>
+          <span>Inbox</span>
+        </button>
+        <button class="demo-nav-button" type="button" data-flow="floor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6"/><path d="M4 10v10h16V10"/><path d="M9 20v-6h6v6M3 10h18"/></svg>
+          <span>Store Floor</span>
+        </button>
+        <button class="demo-nav-button" type="button" data-flow="signal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="M7 15l4-4 3 2 6-7"/></svg>
+          <span>Signal</span>
+        </button>
+        <button class="demo-nav-button" type="button" data-flow="reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11h4v8M11 19V5h4v14M17 19v-6h4v6"/><path d="M3 21h19"/></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+      <div class="rail-foot"><span class="online-dot"></span><span>Live demo</span></div>
+    </aside>
+
+    <div class="demo-main">
+      <header class="demo-topbar">
+        <div class="store-select-wrap">
+          <button class="store-selector" id="store-selector" type="button" aria-expanded="false" aria-controls="store-menu">
+            <span>Riverside Outfitters - 12 locations</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="store-menu" id="store-menu" hidden>
+            <p>Locations</p>
+            <button type="button" class="location-option is-selected" aria-pressed="true">Riverside Outfitters - 12 locations</button>
+            <button type="button" class="location-option" aria-pressed="false">Riverside store</button>
+            <button type="button" class="location-option" aria-pressed="false">Oakwood store</button>
+            <button type="button" class="location-option" aria-pressed="false">10 other locations</button>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="topbar-date">Friday, Dec 18</span>
+          <span class="topbar-avatar" aria-label="Store owner">RO</span>
+        </div>
+      </header>
+
+      <main class="demo-workspace">
+        <section class="demo-view is-active" id="view-inbox" aria-labelledby="inbox-title">
+          <div class="flow-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="view-heading">
+            <div>
+              <p class="view-kicker">CUSTOMER SERVICE</p>
+              <h1 id="inbox-title">Inbox</h1>
+            </div>
+            <div class="automation-counter">Automation today: <strong><span id="automation-rate" data-count="57" data-count-format="percent">57%</span></strong></div>
+          </div>
+
+          <div class="inbox-queue" id="inbox-queue">
+            <section class="conversation-list-panel" aria-labelledby="conversation-list-title">
+              <div class="list-panel-heading">
+                <h2 id="conversation-list-title">Conversations</h2>
+                <span class="conversation-total">6</span>
+              </div>
+              <div class="conversation-list">
+                <button class="conversation-row" type="button" data-ticket="maria" aria-pressed="false">
+                  <span class="ticket-avatar">MK</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Maria K.</strong><time>9:04 PM</time></span>
+                    <span class="channel-label">Instagram - 9:04 PM</span>
+                    <span class="conversation-preview">Trail Runner size swap</span>
+                  </span>
+                </button>
+                <button class="conversation-row" type="button" data-ticket="vip" aria-pressed="false">
+                  <span class="ticket-avatar vip-avatar">TR</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Thomas R. <span class="vip-tag">VIP</span></strong><time>8:46 PM</time></span>
+                    <span class="channel-label">Email</span>
+                    <span class="conversation-preview">Third delayed delivery this month</span>
+                  </span>
+                </button>
+                <button class="conversation-row" type="button" data-ticket="evan" aria-pressed="false">
+                  <span class="ticket-avatar">EC</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Evan C.</strong><time>8:31 PM</time></span>
+                    <span class="channel-label">SMS</span>
+                    <span class="conversation-preview">Can I pick up my order today?</span>
+                  </span>
+                </button>
+                <button class="conversation-row" type="button" data-ticket="sophie" aria-pressed="false">
+                  <span class="ticket-avatar">SN</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Sophie N.</strong><time>8:15 PM</time></span>
+                    <span class="channel-label">Web chat</span>
+                    <span class="conversation-preview">Do you have the runners in 11?</span>
+                  </span>
+                </button>
+                <button class="conversation-row" type="button" data-ticket="alex" aria-pressed="false">
+                  <span class="ticket-avatar">AM</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Alex M.</strong><time>7:56 PM</time></span>
+                    <span class="channel-label">Email</span>
+                    <span class="conversation-preview">Returning a gift from online</span>
+                  </span>
+                </button>
+                <button class="conversation-row" type="button" data-ticket="jordan" aria-pressed="false">
+                  <span class="ticket-avatar">JB</span>
+                  <span class="conversation-row-content">
+                    <span class="conversation-row-top"><strong>Jordan B.</strong><time>7:22 PM</time></span>
+                    <span class="channel-label">Instagram</span>
+                    <span class="conversation-preview">Is the new hiking pack waterproof?</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+            <div class="inbox-empty-state">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v25H8z"/><path d="M8 26h9l3 5h8l3-5h9"/></svg>
+              <h2>Pick up where your customers are</h2>
+              <p>Select a conversation to see the full customer context and the next best action.</p>
+            </div>
+          </div>
+
+          <div class="ticket-workspace" id="ticket-workspace" hidden>
+            <aside class="agent-panel panel" aria-labelledby="agent-panel-title">
+              <div class="agent-panel-heading">
+                <span class="agent-panel-mark">AI</span>
+                <div><h2 id="agent-panel-title">AI Agent</h2><p>Relay assistant</p></div>
+              </div>
+              <div class="confidence-label" id="confidence-label">High confidence</div>
+              <p class="agent-guidance" id="agent-guidance">Order and store availability are confirmed. Ready to resolve.</p>
+              <div class="agent-assignee" id="agent-assignee" hidden>
+                <span class="assignee-avatar">SL</span>
+                <span>Assigned to <strong>Sarah</strong></span>
+              </div>
+              <div class="agent-panel-spacer"></div>
+              <button class="demo-button primary-button" id="resolve-button" type="button">Let AI resolve</button>
+              <p class="agent-footnote" id="agent-footnote">Review the suggested action before it is sent.</p>
+            </aside>
+
+            <section class="thread-panel panel" aria-labelledby="thread-customer-name">
+              <header class="thread-header">
+                <button class="back-to-queue" id="back-to-queue" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+                  <span>Inbox</span>
+                </button>
+                <div class="thread-person">
+                  <span class="ticket-avatar" id="thread-avatar">MK</span>
+                  <div><h2 id="thread-customer-name">Maria K.</h2><p id="thread-channel">Instagram - 9:04 PM</p></div>
+                </div>
+                <span class="ticket-status" id="ticket-status">Open</span>
+              </header>
+              <div class="thread-messages" id="thread-messages" aria-live="polite">
+                <div class="message-date">Today</div>
+                <article class="customer-message">
+                  <p id="customer-message-text">hi! ordered the trail runners tuesday, size 10.5 but they're tight. any chance i can swap for an 11?</p>
+                  <time>9:04 PM</time>
+                </article>
+                <div class="typing-indicator" id="inbox-typing" role="status" aria-label="Relay is typing" hidden>
+                  <span></span><span></span><span></span>
+                </div>
+                <article class="agent-reply" id="agent-reply" hidden>
+                  <div class="reply-message-label" id="reply-message-label">AI reply draft</div>
+                  <p id="agent-reply-text">Swapped for a size 11, reserved at your Riverside store for pickup tomorrow - confirmation sent</p>
+                  <time>Relay Agent</time>
+                </article>
+              </div>
+              <footer class="thread-footer">
+                <span id="thread-footer-text">AI can resolve this request</span>
+                <span class="thread-lock">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  Private workspace
+                </span>
+              </footer>
+            </section>
+
+            <aside class="customer-panel panel" aria-labelledby="customer-panel-title">
+              <div class="customer-panel-heading">
+                <h2 id="customer-panel-title">Customer</h2>
+                <button class="more-button" type="button" aria-label="More customer actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+              </div>
+              <div class="customer-identity">
+                <span class="customer-avatar-large" id="customer-avatar">MK</span>
+                <div><h3 id="customer-name">Maria K.</h3><p id="customer-orders"><span data-count="14">14</span> orders</p></div>
+              </div>
+              <div class="customer-detail-block">
+                <p class="detail-heading">Recent order</p>
+                <div class="order-product">
+                  <span class="shoe-thumb" aria-hidden="true"></span>
+                  <div>
+                    <strong id="customer-product">Trail Runner</strong>
+                    <span id="customer-product-variant">Size 10.5</span>
+                  </div>
+                </div>
+                <p class="order-price" id="customer-price">$138</p>
+                <p class="pickup-note" id="customer-pickup">bought online, pickup was at Oakwood store</p>
+              </div>
+              <div class="exchange-order" id="exchange-order" hidden>
+                <p class="detail-heading">New exchange order</p>
+                <div class="exchange-order-row">
+                  <span class="exchange-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span>
+                  <div><strong>Trail Runner · Size 11</strong><span>Riverside store · Pickup tomorrow</span></div>
+                </div>
+              </div>
+              <div class="customer-tags"><span>Trail running</span><span>Online pickup</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="demo-view" id="view-floor" aria-labelledby="floor-title" hidden>
+          <div class="flow-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="view-heading">
+            <div><p class="view-kicker">IN-STORE SERVICE</p><h1 id="floor-title">Store Floor</h1></div>
+            <span class="view-location">Riverside store</span>
+          </div>
+          <div class="floor-layout">
+            <section class="floor-context panel" aria-labelledby="floor-context-title">
+              <p class="panel-kicker">STORE CONTEXT</p>
+              <h2 id="floor-context-title">Riverside Outfitters</h2>
+              <p class="muted-copy">One connected view across all 12 locations.</p>
+              <div class="context-order">
+                <span class="context-label">Customer order</span>
+                <strong>#4821 · Trail Runner · 10.5</strong>
+                <span>Pickup at Oakwood</span>
+              </div>
+              <div class="context-sync"><span class="online-dot"></span>Inventory synced just now</div>
+            </section>
+
+            <div class="handheld-column">
+              <p class="handheld-label">Associate handheld - Riverside store</p>
+              <div class="phone-frame">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen">
+                  <div class="phone-topline"><span>RELAY</span><span>9:04</span></div>
+                  <div class="phone-content">
+                    <p class="phone-greeting">Good evening</p>
+                    <h2>Product lookup</h2>
+                    <article class="handheld-product">
+                      <span class="shoe-thumb" aria-hidden="true"></span>
+                      <div><strong>Trail Runner</strong><span>Men's · Size 11</span><b>$138</b></div>
+                    </article>
+                    <button class="demo-button primary-button full-button" id="stock-check" type="button">Stock check</button>
+                    <div class="stock-result" id="stock-result" hidden>
+                      <p>Trail Runner Men's 11 - Riverside: 2 on shelf - Oakwood: 5 - Web warehouse: 18</p>
+                      <button class="demo-button outline-button full-button" id="hold-button" type="button">Hold for customer</button>
+                    </div>
+                    <div class="hold-confirmation" id="hold-confirmation" role="status" hidden>
+                      <span class="exchange-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span>
+                      <span>Held for Maria K. at Riverside until close.</span>
+                    </div>
+                  </div>
+                  <div class="phone-home-indicator"></div>
+                </div>
+              </div>
+              <p class="handheld-caption">Your team gets answers at the counter. So does your customer.</p>
+            </div>
+
+            <section class="hq-panel panel" aria-labelledby="hq-title">
+              <div class="hq-heading">
+                <span class="hq-icon">HQ</span>
+                <div><p class="panel-kicker">ASSOCIATE SUPPORT</p><h2 id="hq-title">Ask HQ support</h2></div>
+              </div>
+              <label class="sr-only" for="hq-question">Ask HQ support</label>
+              <textarea id="hq-question" rows="3">customer wants to return online order at the counter</textarea>
+              <p class="hq-error" id="hq-error" role="alert" hidden></p>
+              <button class="demo-button primary-button" id="ask-hq" type="button">Ask HQ</button>
+              <div class="hq-loading typing-indicator" id="hq-typing" role="status" aria-label="HQ is preparing an answer" hidden><span></span><span></span><span></span></div>
+              <article class="hq-answer" id="hq-answer" hidden>
+                <p class="detail-heading">Return policy</p>
+                <p>Online purchases can be returned at any store within 30 days, with the original order details.</p>
+                <div class="hq-order-card"><span class="shoe-thumb" aria-hidden="true"></span><div><strong>Maria K. · Order #4821</strong><span>Trail Runner · Size 10.5 · $138</span><span>Pickup: Oakwood store</span></div></div>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <section class="demo-view" id="view-signal" aria-labelledby="signal-title" hidden>
+          <div class="flow-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="view-heading">
+            <div><p class="view-kicker">CHAIN-WIDE INVENTORY</p><h1 id="signal-title">Signal</h1></div>
+            <span class="view-location">Riverside store · Friday, Dec 18</span>
+          </div>
+          <div class="signal-layout">
+            <figure class="signal-chart-card panel">
+              <div class="chart-card-heading"><div><p class="panel-kicker">SELL-THROUGH FORECAST</p><h2>Trail Runner - Men's</h2></div><span class="chart-location">Riverside</span></div>
+              <svg class="inventory-chart" viewBox="0 0 760 300" role="img" aria-labelledby="inventory-chart-title inventory-chart-desc">
+                <title id="inventory-chart-title">Trail Runner inventory trending toward stockout at Riverside</title>
+                <desc id="inventory-chart-desc">Available stock drops through the week and approaches the stockout threshold by Friday.</desc>
+                <path class="chart-grid" d="M62 50H730M62 105H730M62 160H730M62 215H730"/>
+                <path class="stockout-threshold" d="M62 190H730"/>
+                <text class="svg-label" x="730" y="182" text-anchor="end">Stockout threshold</text>
+                <path class="inventory-line" d="M78 72L238 90L398 115L558 150L720 194"/>
+                <circle class="inventory-point" cx="78" cy="72" r="5"/>
+                <circle class="inventory-point" cx="238" cy="90" r="5"/>
+                <circle class="inventory-point" cx="398" cy="115" r="5"/>
+                <circle class="inventory-point" cx="558" cy="150" r="5"/>
+                <circle class="inventory-point inventory-point-last" cx="720" cy="194" r="7"/>
+                <text class="svg-label" x="78" y="250" text-anchor="middle">Mon</text>
+                <text class="svg-label" x="238" y="250" text-anchor="middle">Tue</text>
+                <text class="svg-label" x="398" y="250" text-anchor="middle">Wed</text>
+                <text class="svg-label" x="558" y="250" text-anchor="middle">Thu</text>
+                <text class="svg-label" x="720" y="250" text-anchor="middle">Fri</text>
+              </svg>
+              <figcaption>Projected availability at Riverside Outfitters</figcaption>
+            </figure>
+            <div class="signal-stack" aria-label="Support conversation signals">
+              <article class="signal-card panel">
+                <span class="signal-card-index">01</span>
+                <p class="signal-number"><span data-count="47">47</span></p>
+                <p class="signal-description">“do you have it in 11?” chats this week <strong>(up <span data-count="3" data-count-format="times">3x</span>)</strong></p>
+              </article>
+              <article class="signal-card panel">
+                <span class="signal-card-index">02</span>
+                <p class="signal-number"><span data-count="12">12</span></p>
+                <p class="signal-description">backorder requests</p>
+              </article>
+              <article class="signal-card panel">
+                <span class="signal-card-index">03</span>
+                <p class="signal-description">Riverside: <span data-count="2">2</span> pairs left Friday</p>
+              </article>
+            </div>
+          </div>
+          <aside class="recommendation-strip">
+            <span class="recommendation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+            <p>Reorder <strong><span data-count="40">40</span> units</strong> to Riverside + web warehouse. Support demand says sell-through before Friday.</p>
+          </aside>
+        </section>
+
+        <section class="demo-view" id="view-reports" aria-labelledby="reports-title" hidden>
+          <div class="flow-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="view-heading">
+            <div><p class="view-kicker">OWNER OVERVIEW</p><h1 id="reports-title">Reports</h1></div>
+            <span class="view-location">December · month to date</span>
+          </div>
+          <div class="reports-top">
+            <article class="revenue-card panel">
+              <p class="panel-kicker">SUPPORT-DRIVEN REVENUE THIS MONTH</p>
+              <h2>$<span data-count="18429" data-count-format="comma">18,429</span></h2>
+              <p>Revenue from support this month</p>
+              <span class="revenue-note"><span class="online-dot"></span>Across 12 locations</span>
+            </article>
+            <figure class="channel-chart-card panel">
+              <div class="chart-card-heading"><div><p class="panel-kicker">REVENUE BY CHANNEL</p><h2>Support-assisted sales</h2></div></div>
+              <div class="channel-bars">
+                <div class="channel-bar">
+                  <div class="channel-bar-value">$<span data-count="6480" data-count-format="comma">6,480</span></div>
+                  <div class="channel-bar-track"><span class="bar-instagram" style="--bar-height: 100%"></span></div>
+                  <span class="channel-name">Instagram</span>
+                </div>
+                <div class="channel-bar">
+                  <div class="channel-bar-value">$<span data-count="5216" data-count-format="comma">5,216</span></div>
+                  <div class="channel-bar-track"><span class="bar-web" style="--bar-height: 81%"></span></div>
+                  <span class="channel-name">Web chat</span>
+                </div>
+                <div class="channel-bar">
+                  <div class="channel-bar-value">$<span data-count="4108" data-count-format="comma">4,108</span></div>
+                  <div class="channel-bar-track"><span class="bar-email" style="--bar-height: 63%"></span></div>
+                  <span class="channel-name">Email</span>
+                </div>
+                <div class="channel-bar">
+                  <div class="channel-bar-value">$<span data-count="2625" data-count-format="comma">2,625</span></div>
+                  <div class="channel-bar-track"><span class="bar-sms" style="--bar-height: 40%"></span></div>
+                  <span class="channel-name">SMS</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="reports-bottom">
+            <section class="store-report-card panel" aria-labelledby="store-report-title">
+              <div class="chart-card-heading"><div><p class="panel-kicker">LOCATION BREAKDOWN</p><h2 id="store-report-title">Revenue by store</h2></div><span class="table-period">This month</span></div>
+              <table class="store-table">
+                <thead><tr><th scope="col">Location</th><th scope="col">Support revenue</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Riverside</th><td>$5,280</td></tr>
+                  <tr><th scope="row">Oakwood</th><td>$3,149</td></tr>
+                  <tr><th scope="row"><details><summary>10 locations</summary><p>Additional locations in the chain</p></details></th><td>$10,000</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <aside class="sales-insight panel">
+              <p class="panel-kicker">ASSISTED CONVERSIONS</p>
+              <p class="sales-count"><span data-count="31">31</span></p>
+              <p>AI Agent assisted 31 sales</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <nav class="demo-controls" aria-label="Demo controls">
+        <div class="flow-controls">
+          <button class="flow-control is-active" type="button" data-flow="inbox" aria-current="page"><kbd>1</kbd> Inbox</button>
+          <button class="flow-control" type="button" data-flow="floor"><kbd>2</kbd> Store Floor</button>
+          <button class="flow-control" type="button" data-flow="signal"><kbd>3</kbd> Signal</button>
+          <button class="flow-control" type="button" data-flow="reports"><kbd>4</kbd> Reports</button>
+        </div>
+        <button class="reset-demo" id="reset-demo" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 5v6h6"/></svg>
+          <span>Reset demo</span><kbd>R</kbd>
+        </button>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>
